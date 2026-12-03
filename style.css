@@ -1,0 +1,113 @@
+/* ========== CSS VARIABLES ========== */
+:root {
+  --primary: #2563eb;
+  --secondary: #f59e0b;
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --font: 'Segoe UI', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.skip-link {
+  position: absolute; left: -9999px;
+}
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--primary); color: #fff; padding: 0.5rem 1rem; z-index: 100; }
+
+/* ========== HEADER + NAV - FLEXBOX ========== */
+header {
+  background: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+nav ul { display: flex; gap: 1.5rem; list-style: none; }
+nav a { text-decoration: none; color: var(--text); font-weight: 600; }
+nav a:hover { color: var(--primary); }
+
+/* ========== HERO - ANIMATION ========== */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200');
+  background-size: cover; background-position: center;
+  color: #fff; text-align: center;
+  padding: 5rem 1rem;
+  animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+.btn, button {
+  background: var(--secondary); color: #fff;
+  padding: 0.8rem 1.8rem; border: none; border-radius: var(--radius);
+  font-size: 1rem; cursor: pointer; text-decoration: none; display: inline-block;
+  transition: transform 0.3s, background 0.3s;
+}
+.btn:hover, button:hover { background: var(--primary); transform: scale(1.05); }
+
+/* ========== SECTIONS + GRID ========== */
+section { padding: 2.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+h2 { font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center; color: var(--primary); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-8px); }
+.card img { width: 100%; height: 180px; object-fit: cover; }
+.card h3, .card p, .card ul { padding: 0.5rem 1rem; }
+.card ul { list-style: disc; margin-left: 1rem; }
+.price { font-size: 1.3rem; font-weight: bold; color: var(--secondary); }
+.card button { margin: 1rem; width: calc(100% - 2rem); }
+
+/* ========== LAYOUT - FLEXBOX ========== */
+.layout { display: flex; gap: 2rem; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.layout #packages { flex: 3; padding: 0; }
+aside { flex: 1; background: var(--white); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); height: fit-content; }
+aside ul { list-style: none; margin: 1rem 0; }
+aside li { margin-bottom: 0.5rem; }
+
+#itinerary ol, #testimonials { margin-top: 2rem; }
+#itinerary ol { background: var(--white); padding: 1.5rem 1.5rem 1.5rem 3rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.review { background: var(--white); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1rem; }
+
+/* ========== FORM ========== */
+form { background: var(--white); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
+input, select, textarea { padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); }
+
+footer { background: #0f172a; color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+
+/* ========== RESPONSIVE - BREAKPOINTS ========== */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2rem; }
+}
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: 0.8rem; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .layout { flex-direction: column; }
+  .hero { padding: 3rem 1rem; }
+  section { padding: 1.5rem 1rem; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero p { font-size: 0.95rem; }
+  form { padding: 1.2rem; }
+}
