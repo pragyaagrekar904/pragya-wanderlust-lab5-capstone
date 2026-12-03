@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust - Travel Agency</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="logo">✈️ Wanderlust</div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#itinerary">Itinerary</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO / BANNER -->
+  <section class="hero">
+    <h1>Explore the World with Wanderlust</h1>
+    <p>Your adventure starts here. Discover breathtaking destinations, curated tours, and unforgettable experiences.</p>
+    <a href="#packages" class="btn">Start Your Journey</a>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600" alt="Maldives beach">
+        <h3>Maldives</h3>
+        <p>Crystal clear waters and white sandy beaches.</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris city">
+        <h3>Paris</h3>
+        <p>The city of lights and romance awaits you.</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600" alt="Bali temple">
+        <h3>Bali</h3>
+        <p>Experience the magic of tropical paradise.</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600" alt="New York city">
+        <h3>New York</h3>
+        <p>The city that never sleeps, full of wonders.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PACKAGES + ASIDE -->
+  <div class="layout">
+    <section id="packages">
+      <h2>Tour Packages</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Maldives Escape</h3>
+          <ul><li>5 Days / 4 Nights</li><li>Snorkeling, Island Hopping</li></ul>
+          <p class="price">$1,499</p>
+          <button>Book Now</button>
+        </article>
+        <article class="card">
+          <h3>Paris Discovery</h3>
+          <ul><li>6 Days / 5 Nights</li><li>Eiffel Tower, Louvre, Seine Cruise</li></ul>
+          <p class="price">$1,799</p>
+          <button>Book Now</button>
+        </article>
+        <article class="card">
+          <h3>Bali Adventure</h3>
+          <ul><li>7 Days / 6 Nights</li><li>Temples, Rice Terraces, Beaches</li></ul>
+          <p class="price">$999</p>
+          <button>Book Now</button>
+        </article>
+      </div>
+
+      <section id="itinerary">
+        <h2>Sample Itinerary - Bali Trip</h2>
+        <ol>
+          <li>Day 1: Arrival in Bali & Beach Welcome Dinner</li>
+          <li>Day 2: Ubud Temples & Rice Terraces Tour</li>
+          <li>Day 3: Water Sports & Sunset Cruise</li>
+          <li>Day 4: Shopping & Departure</li>
+        </ol>
+      </section>
+
+      <section id="testimonials">
+        <h2>What Our Travellers Say</h2>
+        <article class="review"><p>"Best trip ever! Everything was perfectly planned."</p><strong>- Priya Sharma</strong></article>
+        <article class="review"><p>"Amazing experience in Bali. Highly recommended!"</p><strong>- Rahul Verma</strong></article>
+      </section>
+    </section>
+
+    <aside>
+      <h3>Why Choose Us?</h3>
+      <ul>
+        <li>✅ Best Price Guarantee</li>
+        <li>✅ 24/7 Support</li>
+        <li>✅ 5000+ Happy Travellers</li>
+      </ul>
+      <p><strong>Special Offer:</strong> 20% OFF on all Bali packages!</p>
+    </aside>
+  </div>
+
+  <!-- FORM -->
+  <section id="contact">
+    <h2>Inquiry Form</h2>
+    <form>
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <label for="email">Email *</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <label for="dest">Destination</label>
+      <select id="dest"><option>Maldives</option><option>Paris</option><option>Bali</option><option>New York</option></select>
+      <label for="msg">Message</label>
+      <textarea id="msg" placeholder="Tell us about your dream trip..."></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Contact: hello@wanderlust.com | +91 98765 43210</p>
+  <p>© 2026 Wanderlust Travel Agency | Made by Pragya</p>
+</footer>
+<script>
+  document.querySelector('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thank you! Your inquiry has been received. We will contact you soon.');
+    this.reset();
+  });
+</script>
+</body>
+</html>
